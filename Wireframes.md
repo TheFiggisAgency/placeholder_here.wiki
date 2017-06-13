@@ -9,3 +9,8 @@ https://wireframe.cc/erNPVf
 https://wireframe.cc/zmU2GP
 
 ![TA Class view wireframe](http://i.imgur.com/uuo9MDo.png)
+
+## New teacher class view
+
+https://wireframe.cc/Cu3T4W
+
