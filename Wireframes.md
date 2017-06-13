@@ -2,7 +2,7 @@
 
 https://wireframe.cc/erNPVf
 
-![TA Main view wireframe](http://i.imgur.com/veXnu0V.png)
+![TA Main view wireframe](http://i.imgur.com/gjoxFn6.png)
 
 ## TA class view:
 
