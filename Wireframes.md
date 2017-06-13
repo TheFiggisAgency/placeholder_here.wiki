@@ -14,6 +14,8 @@ https://wireframe.cc/zmU2GP
 
 https://wireframe.cc/Cu3T4W
 
+![New teacher class view wireframe](http://i.imgur.com/aySDJOj.png)
+
 ## Attendance Record Edit view:
 
 https://wireframe.cc/vVF0Wu
