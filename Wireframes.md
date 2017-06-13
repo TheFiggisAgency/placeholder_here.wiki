@@ -14,3 +14,8 @@ https://wireframe.cc/zmU2GP
 
 https://wireframe.cc/Cu3T4W
 
+## Attendance Record Edit view:
+
+https://wireframe.cc/vVF0Wu
+
+![Attendance Record Edit view wireframe](http://i.imgur.com/d7Ibixml.png)
