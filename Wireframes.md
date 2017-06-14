@@ -12,6 +12,8 @@ https://wireframe.cc/zmU2GP
 
 ## TA class view (when attendance window open):
 
+https://wireframe.cc/2XLJH5
+
 ![TA Class view when attendance window open wireframe](http://i.imgur.com/u4nXMLm.png)
 
 ## New teacher class view
