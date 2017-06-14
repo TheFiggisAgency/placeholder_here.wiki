@@ -10,6 +10,10 @@ https://wireframe.cc/zmU2GP
 
 ![TA Class view wireframe](http://i.imgur.com/uuo9MDo.png)
 
+## TA class view (when attendance window open):
+
+![TA Class view when attendance window open wireframe](http://i.imgur.com/u4nXMLm.png)
+
 ## New teacher class view
 
 https://wireframe.cc/Cu3T4W
