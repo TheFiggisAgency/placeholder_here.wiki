@@ -10,3 +10,4 @@ Finally, discuss how you addressed the primary OO design principles: OCP,  DRY, 
 
 # OO Design Priniciples
 
+Our analysis lives [here](https://github.com/TheFiggisAgency/placeholder_here/wiki/OO-Design-Considerations)
