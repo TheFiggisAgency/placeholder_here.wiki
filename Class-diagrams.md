@@ -4,4 +4,4 @@
 
 # Proposed Class Diagram
 
-![Proposed Class Diagram](http://i.imgur.com/zoy8tso.png)
+![Proposed Class Diagram](http://i.imgur.com/vj5zdHY.png)
