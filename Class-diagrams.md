@@ -4,4 +4,6 @@
 
 # Proposed Class Diagram
 
-![Proposed Class Diagram](http://i.imgur.com/vj5zdHY.png)
+![Proposed Class Diagram](http://i.imgur.com/2AdwNGP.png)
+
+Minor nit on both: Teachers can open and close session windows as well.
