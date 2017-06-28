@@ -1,11 +1,11 @@
-  ______ _             _   _____                       _   
- |  ____(_)           | | |  __ \                     | |  
- | |__   _ _ __   __ _| | | |__) |___ _ __   ___  _ __| |_ 
- |  __| | | '_ \ / _` | | |  _  // _ \ '_ \ / _ \| '__| __|
- | |    | | | | | (_| | | | | \ \  __/ |_) | (_) | |  | |_ 
- |_|    |_|_| |_|\__,_|_| |_|  \_\___| .__/ \___/|_|   \__|
-                                     | |                   
-                                     |_|                   
+      ______ _             _   _____                       _   
+     |  ____(_)           | | |  __ \                     | |  
+     | |__   _ _ __   __ _| | | |__) |___ _ __   ___  _ __| |_ 
+     |  __| | | '_ \ / _` | | |  _  // _ \ '_ \ / _ \| '__| __|
+     | |    | | | | | (_| | | | | \ \  __/ |_) | (_) | |  | |_ 
+     |_|    |_|_| |_|\__,_|_| |_|  \_\___| .__/ \___/|_|   \__|
+                                         | |                   
+                                         |_|                   
 _by The Figgis Agency_
 
 ## System Testing
@@ -82,7 +82,41 @@ The phrase "the _____ page should reflect that" implies that the proper behavior
 - On the course page
   - As a Teacher, click the button to open the attendance window. The window should open and the course page should reflect that.
   - As a TA, click the button to open the attendance window. The window should open and the course page should reflect that.
-- Repeat both of the above with "closing" the attendance window rather than opening.
+
+#### POST /courses/<int:course_id>/sessions/current/close
+
+- Repeat the above route tests but close the attendance window rather than opening.
 - Make sure a TA can close a window opened by a teacher and a teacher can close a window opened by a TA.
 
-#### 
+#### POST /courses/<int:course_id>/sessions/current/sign-in
+
+- On the home page
+  - As a student, fill in the "secret" input with any of the following and then click "sign in":
+    - A really, really long string
+    - Nothing
+    - The correct secret with whitespace added to the back, front, or in the middle
+    - You should get an error explaining that the secret was incorrect
+  - As a student, fill in the "secret" input with the correct secret and click "sign in". You should be signed in and the page should reflect that.
+  - As a TA, just click the "sign in" button in the "You TA" section. You should be signed in and both the home page and the course page should reflect that.
+- On the course page
+  - Just click the "sign in" button in the "You TA" section. You should be signed in and both the course page and the home page should reflect that.
+
+#### POST /courses/<int:course_id>/students
+
+#### POST /courses/<int:course_id>/tas
+
+- Must be signed in as the teacher of the course to do any of the following
+- All of these tests occur on the course page
+- Fill in the "UNI" field of the "Add student" form with any of the following and then click "add":
+  - An invalid UNI (one that does not correspond to an existing student)
+  - A valid UNI with whitespace before, in the middle, or after
+  - A very long string
+  - Any of the above should result in an error denoting that such a student does not exist
+- Fill in the "UNI" field with a valid student UNI and click Add. The student should be added to the course and the page should reflect that. The student should also see the course on their home page.
+- Fill in the "UNI" field with the UNI of a student who is already in the course. No feedback should be given, and the student should still be in the course.
+- Don't fill in the "UNI" field at all and click Add. You should get an error denoting that you must include a UNI.
+- Fill in the "Bulk add" text area with UNIs separated by newlines
+  - Every line should be treated approximately equivalently to the above, with the errors replaced for warnings
+  - Any error should not stop the bulk add from succeeding on the whole. For example, if you add a valid UNI and an invalid UNI, the valid UNI's student should be added to the course, while the invalid UNI should result in a warning that no such student exists. Empty lines should receive no message at all.
+- Repeat all of the above for TAs. Everything should behave identically.
+- A student should be able to be a TA and vice versa.
