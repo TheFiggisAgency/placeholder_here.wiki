@@ -26,21 +26,29 @@ The phrase "the _____ page should reflect that" implies that the proper behavior
 
 - The home route should load the "log in" screen when not logged in.
 - The home route should load the course list when logged in (generally).
-- The home route should show "You are not a Teacher" if you have yet to register as a Teacher and show you a button to register as a teacher
-- The home route should show "You are not a Student" if you have yet to register as a Student and show you a form to register as a student with UNI
-- The home route should not show any section for TAing if you have not been assigned as a TA for a course
-- The home route should show a log out button on the top left
+- The home route should show "You are not a Teacher" if you have yet to register as a Teacher and show you a button to register as a teacher.
+- The home route should show "You are not a Student" if you have yet to register as a Student and show you a form to register as a student with UNI.
+- The home route should not show any section for TAing if you have not been assigned as a TA for a course.
+- The home route should show a log out button on the top left when logged in.
 - If you are registered as a teacher:
-  - The home route should show a form to add a class with a name
-  - The home route should say "You don't teach any classes yet" if you have not added any courses yet or if you have deleted all of the courses you've ever made
-  - The home route should show all courses you do teach if you have added courses, with a button to open or close the attendance window, depending on its current state, the secret code if the attendance window is already open, a button to view the course, and a button to delete the course for each course.
+  - The home route should show a form to add a class with a specified name.
+  - The home route should say "You don't teach any classes yet" if you have not added any courses yet or if you have deleted all of the courses you've ever made.
+  - The home route should show all courses you do teach if you have added courses, and for each:
+    - a button to open a new or close an existing attendance window, depending on the current state,
+    - the secret code if the attendance window is already open,
+    - a button to view the course details, and
+    - a button to delete the course.
 
 - If you are registered as a student:
-  - The home route should show "You don't take any courses yet." if you have not been enrolled in any courses
-  - The home route should show a table of all courses you are enrolled in as a student with a "sign in" form asking for a secret code if the attendance window is open and you have not signed in. If it's closed, there should be no information, and if you've already signed into the open attendance window it should tell you that.
+  - The home route should show "You don't take any courses yet." if you have not been enrolled in any courses.
+  - The home route should show a table of all courses you are enrolled in as a student with a "sign in" form asking for a secret code if the attendance window is open and you have not signed in. For courses you are enrolled in with no open attendance window there should be no information, and if you've already signed into the open attendance window it should tell you that.
 
 - If you are a TA
-  - The home route should show you a list of courses you TA, with a button to open or close the attendance window, depending on its current state, the secret code if the attendance window is already open, and a view button for each course. If the attendance window is open, there should also be a button allowing you to sign in. If it's closed, there should be no information, and if you've already signed into the open attendance window it should tell you that.
+  - The home route should show you a list of courses you TA, and for each:
+    - a button to open or close the attendance window, depending on its current state,
+    - the secret code if the attendance window is already open, and
+    - a button to view the course details.
+  - If the attendance window for a course you TA is open, there should also be a button allowing you to sign in. If it's closed, there should be no information, and if you've already signed into the open attendance window it should tell you that.
 
 #### /courses/<int:course_id> (Course Page)
 
@@ -51,10 +59,11 @@ The phrase "the _____ page should reflect that" implies that the proper behavior
   - If the user is a TA and not signed in, there should be a button to sign into the attendance window
 - There should be a list of students (or not if there are no students)
   - Each student should have a name, email, and accurate attendance record.
-  - Teachers should also be able to remove the student from the course or view individual attendance records
-- If you're a teacher, there should be a form for adding one student, or for bulk adding a student
-  - Try the import file button. You should be prompted to select a file. Once you select, the contents of that file should be appended to the contents of the text field
-  - Any file should be accepted by the import file button
+  - Teachers should also be able to remove the student from the course with a "Remove" button.
+  - Teachers should also be able to view the student's attendance records with a "View" button.
+- If you're a teacher, there should be a form for adding one student, or for bulk adding students.
+  - Bulk adding from file is facilitated by the import file button: you should be prompted to select a file, and the contents of that file should be appended to the contents of the text field.
+  - Any file should be accepted by the import file button. Note the file will be decoded as ASCII text, and the form's text is interpreted as one UNI per line upon clicking "Add".
 - TAs should be displayed functionally identically to students in every way here, so check the two previous points for TAs, including bulk add.
 
 #### /courses/<int:course_id>/students/<int:student_id>/records
@@ -63,7 +72,13 @@ The phrase "the _____ page should reflect that" implies that the proper behavior
 
 (Records page)
 
-- The page should serve an error if the course does not exist, the student does not exist, the student is not a student of the course, the TA does not exist, the TA is not a TA of the course, or the logged in user does not teach the course
+- The page should serve an error if:
+  - the course does not exist,
+  - the student does not exist,
+  - the student is not a student of the course,
+  - the TA does not exist,
+  - the TA is not a TA of the course, or
+  - the logged in user does not teach the course.
 - There should be a list of attendance windows with their open and close times and a button that says whether the student or TA signed into that attendance window. Clicking that button should attempt to toggle the individual attendance record.
 
 ### Interaction
@@ -77,8 +92,8 @@ The phrase "the _____ page should reflect that" implies that the proper behavior
 - On the home page
   - As a Teacher looking at the "You teach" course list, click the button to open the attendance window. The window should open and the home page should reflect that.
   - As a TA looking at the "You TA" course list, click the button to open the attendance window. The window should open and the home page should reflect that.
-  - Try both of the above as a user who is both a teacher and a TA
-  - Try both of the above as a user who is also a student of the course
+  - Try both of the above as a user who is both a teacher and a TA. Should work the same.
+  - Try both of the above as a user who is also a student of the course. Should work the same.
 - On the course page
   - As a Teacher, click the button to open the attendance window. The window should open and the course page should reflect that.
   - As a TA, click the button to open the attendance window. The window should open and the course page should reflect that.
@@ -95,7 +110,7 @@ The phrase "the _____ page should reflect that" implies that the proper behavior
     - A really, really long string
     - Nothing
     - The correct secret with whitespace added to the back, front, or in the middle
-    - You should get an error explaining that the secret was incorrect
+    - You should get an error explaining that the secret was incorrect.
   - As a student, fill in the "secret" input with the correct secret and click "sign in". You should be signed in and the page should reflect that.
   - As a TA, just click the "sign in" button in the "You TA" section. You should be signed in and both the home page and the course page should reflect that.
 - On the course page
@@ -105,8 +120,7 @@ The phrase "the _____ page should reflect that" implies that the proper behavior
 
 #### POST /courses/<int:course_id>/tas
 
-- Must be signed in as the teacher of the course to do any of the following
-- All of these tests occur on the course page
+Must be signed in as the teacher of the course to do any of the following.  All of these tests occur on the course page.
 - Fill in the "UNI" field of the "Add student" form with any of the following and then click "add":
   - An invalid UNI (one that does not correspond to an existing student)
   - A valid UNI with whitespace before, in the middle, or after
