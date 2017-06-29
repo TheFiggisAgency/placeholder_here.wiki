@@ -79,7 +79,8 @@ The phrase "the _____ page should reflect that" implies that the proper behavior
   - the TA does not exist,
   - the TA is not a TA of the course, or
   - the logged in user does not teach the course.
-- There should be a list of attendance windows with their open and close times and a button that says whether the student or TA signed into that attendance window. Clicking that button should attempt to toggle the individual attendance record.
+- If at least one attendance window has been opened for the course, there should be a list of attendance windows with their open and close times and a button that says whether the student or TA signed into that attendance window. Clicking that button should attempt to toggle the individual attendance record.
+- If no attendance windows have been opened for the course yet, the list will be empty.
 
 ### Interaction
 
@@ -125,7 +126,7 @@ Must be signed in as the teacher of the course to do any of the following.  All 
   - An invalid UNI (one that does not correspond to an existing student)
   - A valid UNI with whitespace before, in the middle, or after
   - A very long string
-  - Any of the above should result in an error denoting that such a student does not exist
+  - Any of the above should result in an error denoting that such a student does not exist.
 - Fill in the "UNI" field with a valid student UNI and click Add. The student should be added to the course and the page should reflect that. The student should also see the course on their home page.
 - Fill in the "UNI" field with the UNI of a student who is already in the course. No feedback should be given, and the student should still be in the course.
 - Don't fill in the "UNI" field at all and click Add. You should get an error denoting that you must include a UNI.
@@ -134,3 +135,25 @@ Must be signed in as the teacher of the course to do any of the following.  All 
   - Any error should not stop the bulk add from succeeding on the whole. For example, if you add a valid UNI and an invalid UNI, the valid UNI's student should be added to the course, while the invalid UNI should result in a warning that no such student exists. Empty lines should receive no message at all.
 - Repeat all of the above for TAs. Everything should behave identically.
 - A student should be able to be a TA and vice versa.
+
+#### DELETE /courses/<int:course_id>/students/<int:student_id>
+
+#### DELETE /courses/<int:course_id>/tas/<int:ta_id>
+
+Must be signed in as the teacher of the course to do any of the following.  All of these tests occur on the course page.
+- Click "Remove" to remove a student. The student should be removed from the course and the page should reflect that. The student should no longer see the course.
+- Unenrolling a student that also TAs the course should not remove the TA.
+- Click "Remove" to remove a TA. The TA should be removed from the course and the page should reflect that. The TA should no longer see the course.
+- Removing a TA that is also enrolled as a student should not unenroll the student.
+
+#### POST /courses/<int:course_id>/students/<int:student_id>/records/<int:session_id>
+
+#### POST /courses/<int:course_id>/tas/<int:ta_id>/records/<int:session_id>
+
+Must be signed in as the teacher of the course to do any of the following.  All of these tests occur on the attendance records page for a particular student/TA that is associated with the course.
+- Toggle an attendance record(s), and confirm the toggle button value changes.
+- Toggle an attendance record(s), and confirm the total attended value updates correctly when returning to the course page.
+- After creating some attendance records for a student/TA, unenroll them as a student from the course. Verify that their attendance records remain unchanged.
+- Perform the same test, but remove them from being a TA for the course. Verify that their attendance records remain unchanged.
+- After creating some attendance records for a student/TA, remove them from the course as both a student and TA. Re-add them to the course in either capacity, and verify their attendance records from before being removed are still gone (meaning they show as not attending any sessions from before being re-added).
+
