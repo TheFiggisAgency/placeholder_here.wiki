@@ -1,12 +1,38 @@
-      ______ _             _   _____                       _   
-     |  ____(_)           | | |  __ \                     | |  
-     | |__   _ _ __   __ _| | | |__) |___ _ __   ___  _ __| |_ 
+      ______ _             _   _____                       _
+     |  ____(_)           | | |  __ \                     | |
+     | |__   _ _ __   __ _| | | |__) |___ _ __   ___  _ __| |_
      |  __| | | '_ \ / _` | | |  _  // _ \ '_ \ / _ \| '__| __|
-     | |    | | | | | (_| | | | | \ \  __/ |_) | (_) | |  | |_ 
+     | |    | | | | | (_| | | | | \ \  __/ |_) | (_) | |  | |_
      |_|    |_|_| |_|\__,_|_| |_|  \_\___| .__/ \___/|_|   \__|
-                                         | |                   
-                                         |_|                   
+                                         | |
+                                         |_|
 _by The Figgis Agency_
+
+## Key Links
+[GitHub Repo](https://github.com/TheFiggisAgency/placeholder_here)  
+[GCloud Hosted App](https://coms4156-168718.appspot.com/)  
+[Wiki version of Final Report](https://github.com/TheFiggisAgency/placeholder_here/wiki/Final-Report) (some revision history here)
+
+## Post-Mortem
+
+We set out to add two features: the TA role, and editable attendance records. Both have been successfully implemented. We also successfully implemented a tentative third feature: bulk import of UNIs from a file.
+
+In addition, we rewrote almost the entire application. The result is a cleaner, more consistent codebase. We feel that this was in fact instrumental to implementing the features: as the application was not huge to begin with, it allowed us to build the extensions on a well-known foundation.
+
+There are no differences executing the application either locally or in the cloud.
+
+All major bugs found were documented in github Issues, and were closed once resolved. We note that the two minor issues that arose in our final demo are documented in the following two issues, and will be left open:  
+- [Pressing enter from single Add Student or Add Ta forms opens Bluk Add -> instead of submitting  ](https://github.com/TheFiggisAgency/placeholder_here/issues/14)  
+- [Entering string of emojis as secret during sign-in produces blank error message ](https://github.com/TheFiggisAgency/placeholder_here/issues/15)
+
+
+## Final Static Analysis
+
+[Final prospector run output](https://github.com/TheFiggisAgency/placeholder_here/blob/final-report/assignments/FinalProspectorAnalysis.txt).
+This was run after the codebase was finalized. No further changes have been made.
+
+The most commonly reported error is actually pylint's inability to properly interpret the Python language standard **kwargs pattern of passing an arbitrary number of parameters as a dict. It also noted a few pep8 clean-ups that we missed. None of the messages indicated bugs as much as they were minor style violations.
+
 
 ## System Testing
 
@@ -156,4 +182,3 @@ Must be signed in as the teacher of the course to do any of the following.  All 
 - After creating some attendance records for a student/TA, unenroll them as a student from the course. Verify that their attendance records remain unchanged.
 - Perform the same test, but remove them from being a TA for the course. Verify that their attendance records remain unchanged.
 - After creating some attendance records for a student/TA, remove them from the course as both a student and TA. Re-add them to the course in either capacity, and verify their attendance records from before being removed are still gone (meaning they show as not attending any sessions from before being re-added).
-
